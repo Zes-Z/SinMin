@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HubHero from '../components/HubHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import InlineLink from '../components/InlineLink.astro';
+import copy from '../content/shop.json';
 ---
-<BaseLayout title="喜物｜木漏日" description="喜物：木漏日正在筹备的手作小电子、文创与生活选物。">
+<BaseLayout title="喜物｜木漏日" description={copy.hero.description}>
   <main class="hub-page">
-    <section class="hub-hero shop-hero"><div class="container"><p class="hub-kicker">OBJECTS FOR DAILY LIFE / 好きなもの</p><h1>喜物</h1><p>小小的东西，也可以让日常变得有意思。这个角落正在慢慢准备。</p><nav class="page-index" aria-label="本页目录"><a href="#idea">选物想法</a><a href="#categories">计划中的分类</a><a href="#notice">上架说明</a></nav></div></section>
-    <section class="section hub-section" id="idea"><div class="container two-column"><div><span class="section-label">OUR TASTE</span><h2>轻巧、好用，<br /><em>让人愿意留下。</em></h2></div><div><p class="section-lead">喜物会从手作小电子、文创和生活用品开始。我们会优先介绍物件的用途、尺寸、材质、制作方式与使用感受，再决定是否售卖。</p><a class="inline-more" href="/#shop-preview">回到首页预览 <span aria-hidden="true">↗</span></a></div></div></section>
-    <section class="section hub-section hub-alt" id="categories"><div class="container"><div class="hub-section-head"><span>CURATED OBJECTS</span><div><h2>计划中的三个方向</h2><p>以下为分类展示，不代表已有在售商品。</p></div></div><div class="shop-category-grid"><div><span>01</span><div class="category-art">電</div><h3>手作小电子</h3><p>有趣、实用、适合放在桌边的小装置。</p></div><div><span>02</span><div class="category-art">文</div><h3>文创小物</h3><p>从纸品到收藏物，保留一点生活的趣味。</p></div><div><span>03</span><div class="category-art">暮</div><h3>日常用品</h3><p>精致耐用，愿意反复拿起的物件。</p></div></div></div></section>
-    <section class="section hub-section" id="notice"><div class="container two-column"><div><span class="section-label">BEFORE THE SHOP OPENS</span><h2>认真上架，<br /><em>也认真交付。</em></h2></div><div><p class="section-lead">商品确定后，详情页会写清价格、库存、交期、配送、售后与授权来源。使用第三方角色形象的商品，需先核实相应授权与销售条件。</p><p class="hub-note">目前没有开放购买，也不会显示虚构库存或价格。</p></div></div></section>
+    <HubHero hero={copy.hero} index={copy.index} variant="shop-hero" />
+    <section class="section hub-section" id="idea"><div class="container two-column"><div><span class="section-label">{copy.idea.label}</span><h2>{copy.idea.title[0]}<br /><em>{copy.idea.title[1]}</em></h2></div><div><p class="section-lead">{copy.idea.description}</p><InlineLink href="/#shop-preview" label={copy.idea.linkLabel} /></div></div></section>
+    <section class="section hub-section hub-alt" id="categories"><div class="container"><SectionHead label={copy.categories.label} title={copy.categories.title} description={copy.categories.description} /><div class="shop-category-grid">{copy.categories.items.map((item, index) => <div><span>{String(index + 1).padStart(2, '0')}</span><div class="category-art">{item.symbol}</div><h3>{item.title}</h3><p>{item.description}</p></div>)}</div></div></section>
+    <section class="section hub-section" id="notice"><div class="container two-column"><div><span class="section-label">{copy.notice.label}</span><h2>{copy.notice.title[0]}<br /><em>{copy.notice.title[1]}</em></h2></div><div><p class="section-lead">{copy.notice.description}</p><p class="hub-note">{copy.notice.note}</p></div></div></section>
   </main>
 </BaseLayout>

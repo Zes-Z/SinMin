@@ -1,0 +1,5 @@
+{
+  "hero": { "label": "联系", "english": "CONTACT", "title": ["从一次对话，", "开始下一程。"], "description": "请选择你感兴趣的方向，并简单描述目前的情况。这一版是演示页面，表单不会向任何机构发送信息。" },
+  "section": { "title": "聊聊你的计划", "description": "也可以在首页点击头像复制微信号。预约系统、响应时间与隐私说明将在正式上线前补充。", "tipTitle": "在正式服务之前", "tipDescription": "我们会明确经营主体、服务范围与收费节点。签证办理还需标明实际承办方及相应资质。" },
+  "form": { "directionLabel": "咨询方向", "stageLabel": "当前阶段", "stages": ["刚开始了解", "已有明确目标", "准备近期开始"], "questionLabel": "你的目标或问题", "questionPlaceholder": "例如：目前日语 N4，计划明年申请日本大学学部……", "nameLabel": "联系称呼", "namePlaceholder": "如何称呼你", "notice": "演示表单 · 不收集或发送你的填写内容", "submitLabel": "预览提交反馈", "success": "演示反馈：表单填写完整。正式上线后才会连接实际咨询渠道。" }
+}

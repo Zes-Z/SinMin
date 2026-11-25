@@ -1,7 +1,54 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contact } from '../lib/site.js';
+import Eyebrow from '../components/Eyebrow.astro';
+import copy from '../content/contact.json';
+import serviceData from '../content/services.json';
 ---
-<BaseLayout title="联系｜木漏日" description="联系木漏日，了解日语学习、日本留学与在留咨询的服务方向。">
-  <Fragment set:html={contact()} />
+
+<BaseLayout title="联系｜木漏日" description={copy.hero.description}>
+  <main class="contact-page">
+    <section class="contact-layout container">
+      <div class="contact-intro">
+        <Eyebrow label={copy.hero.label} english={copy.hero.english} />
+        <h1>{copy.hero.title[0]}<br /><em>{copy.hero.title[1]}</em></h1>
+        <p class="contact-lead">{copy.hero.description}</p>
+        <div class="contact-context">
+          <h2>{copy.section.title}</h2>
+          <p>{copy.section.description}</p>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <form id="demo-form" class="contact-form">
+          <div class="form-row">
+            <label>{copy.form.directionLabel}
+              <select required>
+                <option value="">请选择</option>
+                {serviceData.items.map((service) => <option>{service.name}</option>)}
+              </select>
+            </label>
+            <label>{copy.form.stageLabel}
+              <select required>
+                <option value="">请选择</option>
+                {copy.form.stages.map((stage) => <option>{stage}</option>)}
+              </select>
+            </label>
+          </div>
+          <label>{copy.form.questionLabel}
+            <textarea rows="4" placeholder={copy.form.questionPlaceholder} required></textarea>
+          </label>
+          <label>{copy.form.nameLabel}
+            <input placeholder={copy.form.namePlaceholder} required />
+          </label>
+          <div class="demo-warning">{copy.form.notice}</div>
+          <button class="button button-dark" type="submit">{copy.form.submitLabel} <i aria-hidden="true">↗</i></button>
+          <p class="form-result" role="status" hidden>{copy.form.success}</p>
+        </form>
+        <div class="contact-tip">
+          <b>{copy.section.tipTitle}</b>
+          <span>{copy.section.tipDescription}</span>
+        </div>
+      </div>
+    </section>
+  </main>
 </BaseLayout>

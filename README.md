@@ -1,30 +1,43 @@
 # Coppo 官网原型
 
-这是位于仓库根目录的 Astro 静态站。当前“木漏日”是概念品牌，课程、咨询、案例和商品信息在正式上线前需要替换为真实内容。
+这是以 Coppo 仓库根目录为项目根目录的 Astro 静态站。当前“木漏日”是概念品牌；正式上线前须用真实的主体、师资、服务、案例和商品信息替换示例内容。
 
 ## 本地运行
 
 ```bash
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-构建与预览：
+默认在 `http://localhost:4321/` 查看。检查静态构建：
 
 ```bash
-npm run build
-npm run preview
+pnpm build
 ```
 
-## 结构
+## 页面与内容双轨
 
-- `src/pages/`：首页、联系页、五个服务详情页，以及服务总览、教学名师、先辈有话说、清晰日本、喜物的 Astro 路由。
-- `src/components/`：全站六栏目导航与页脚。
-- `src/lib/home-v2.js`：首页栏目预览与对应的独立页面入口。
-- `src/layouts/BaseLayout.astro`：公共页面框架、移动菜单和滚动设置。
-- `src/lib/site.js`：原型文案与页面区块模板。
-- `src/styles/global.css`：视觉样式与响应式布局。
-- `public/assets/`：网站图片。
-- `dist/`：构建产物，不纳入 Git。
+**页面布局**在 `src/components/`、`src/pages/`、`src/layouts/` 和 `src/styles/global.css`。**经常更新的内容**在 `src/content/*.json`；改文案、服务说明或卡片顺序时，通常只需编辑对应 JSON 文件。全站设置（品牌、导航、微信头像入口）在 `src/Siteconfig.ts`。
 
-滚轮使用 Lenis 提供轻微惯性（`lerp: 0.16`）。触屏保持原生滚动；系统选择“减少动态效果”时停用平滑效果。要调整力度，可修改 `BaseLayout.astro` 中的 `lerp`，数值越小惯性越明显。
+| 内容文件 | 更新范围 |
+| --- | --- |
+| `home.json` | 首页各区块的标题、文案、卡片与链接文字 |
+| `services.json` | 五个服务的名称、适用人群、说明与服务点 |
+| `services-overview.json` | 服务总览页与详情页共用文案 |
+| `teachers.json` | 教学名师页的介绍与师资卡片 |
+| `stories.json` | 先辈故事与成果展示内容 |
+| `resources.json` | 免费资源、区域介绍与可交互时间线 |
+| `shop.json` | 喜物栏目与商品分类说明 |
+| `contact.json` | 联系页与演示表单文字 |
+
+新增服务时，在 `services.json` 的 `items` 中增加项目，并在 `services-overview.json` 的相应分组添加入口。Astro 会根据服务 `id` 自动生成 `/services/<id>/` 页面。首页的服务预览卡片另由 `home.json` 控制。
+
+导航在首页使用锚点；从子页面点击会返回首页相应区块。首页区块中的内容链接才进入独立页面。
+
+首页头像组的三个微信入口在 `src/Siteconfig.ts` 的 `wechat.contacts` 中维护。第三个 `komorebi_demo` 是标注为示例的占位账号，正式使用前请替换。
+
+## 滚动设置
+
+Lenis 只为滚轮增加轻微惯性（`lerp: 0.16`），触屏保持原生滚动，并遵守系统的“减少动态效果”设置。锚点位置只由 `src/styles/global.css` 中的 `scroll-margin-top` 控制；不要再叠加 Lenis 的 `anchors.offset`，否则会把跳转位置推低。
+
+本仓库只保留本地开发与静态构建配置，不包含在线预览部署配置。

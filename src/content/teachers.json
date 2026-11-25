@@ -1,0 +1,19 @@
+{
+  "hero": { "kicker": "OUR PEOPLE / 教える人", "title": "教学名师", "description": "真正值得认识的，是老师怎样理解学习、怎样陪学生走过难点。" },
+  "index": [ { "id": "approach", "label": "教学方式" }, { "id": "team", "label": "团队介绍" }, { "id": "questions", "label": "选老师时看什么" } ],
+  "approach": { "label": "HOW WE TEACH", "title": ["清楚地讲，", "认真地听。"], "description": "师资展示不能只是一张照片与一串头衔。我们希望把教学专长、授课方式、反馈节奏和适合的人群都说清楚。", "points": [
+    { "title": "讲解", "description": "从学习者当前理解出发，拆开困难的知识点。" },
+    { "title": "练习", "description": "用练习检查掌握情况，而不只计算上课时长。" },
+    { "title": "反馈", "description": "让下一步的学习目标具体可执行。" }
+  ] },
+  "team": { "label": "THE TEAM", "title": "认识将与你同行的人", "description": "以下是师资卡片的展示结构。真实教师资料与肖像授权确认后填入。", "note": "本页尚未发布实际师资信息，也不暗示这些岗位已由特定人员担任。", "profiles": [
+    { "symbol": "語", "label": "JAPANESE LANGUAGE", "title": "日语课程教师", "description": "展示真实姓名、专业背景、授课年限、擅长级别与教学方法。" },
+    { "symbol": "進", "label": "STUDY ADVISOR", "title": "升学指导教师", "description": "展示真实姓名、专业方向、可辅导环节与服务边界。" },
+    { "symbol": "研", "label": "GRADUATE MENTOR", "title": "修士申请导师", "description": "展示真实姓名、研究领域、研究计划与面试指导方式。" }
+  ] },
+  "questions": { "label": "A BETTER QUESTION", "title": ["选老师时，", "可以问些什么？"], "linkLabel": "了解咨询方式", "items": [
+    { "title": "教学目标", "description": "这门课结束时，我应当能完成什么？" },
+    { "title": "授课方式", "description": "如何发现我的薄弱点，并调整练习？" },
+    { "title": "信息透明", "description": "班型、课时、反馈和费用如何安排？" }
+  ] }
+}

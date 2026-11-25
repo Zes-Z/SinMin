@@ -1,26 +1,20 @@
 ---
+import { siteConfig as site } from '../Siteconfig';
 const path = Astro.url.pathname;
-const nav = [
-  { href: '/', label: '首页' },
-  { href: '/#directions', label: '日语 / 升学' },
-  { href: '/#teachers-preview', label: '教学名师' },
-  { href: '/#stories-preview', label: '先辈有话说' },
-  { href: '/#resources-preview', label: '清晰日本' },
-  { href: '/#shop-preview', label: '喜物' },
-];
+const nav = site.navigation.map(({ label, target }) => ({ label, href: target ? `/#${target}` : '/' }));
 ---
 <header class="header">
   <div class="nav-wrap">
-    <a class="brand" href="/" aria-label="木漏日首页"><span class="brand-mark">木</span><span class="brand-text"><strong>木漏日</strong><small>KOMOREBI / JAPAN</small></span></a>
+    <a class="brand" href="/" aria-label={`${site.brand.name}首页`}><span class="brand-mark">{site.brand.mark}</span><span class="brand-text"><strong>{site.brand.name}</strong><small>{site.brand.roman}</small></span></a>
     <nav class="desktop-nav" aria-label="主导航">
       {nav.map(({ href, label }) => <a href={path === '/' && href.startsWith('/#') ? href.slice(1) : href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="nav-cta" href="/contact/">预约咨询 <span aria-hidden="true">↗</span></a>
+    <a class="nav-cta" href="/contact/">{site.contactLabel} <span aria-hidden="true">↗</span></a>
     <button class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden>
     {nav.map(({ href, label }) => <a href={path === '/' && href.startsWith('/#') ? href.slice(1) : href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
     <a href="/services/visa/">签证与在留咨询</a>
-    <a href="/contact/">预约咨询</a>
+    <a href="/contact/">{site.contactLabel}</a>
   </nav>
 </header>

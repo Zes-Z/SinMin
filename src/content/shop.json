@@ -1,0 +1,11 @@
+{
+  "hero": { "kicker": "OBJECTS FOR DAILY LIFE / 好きなもの", "title": "喜物", "description": "小小的东西，也可以让日常变得有意思。这个角落正在慢慢准备。" },
+  "index": [ { "id": "idea", "label": "选物想法" }, { "id": "categories", "label": "计划中的分类" }, { "id": "notice", "label": "上架说明" } ],
+  "idea": { "label": "OUR TASTE", "title": ["轻巧、好用，", "让人愿意留下。"], "description": "喜物会从手作小电子、文创和生活用品开始。我们会优先介绍物件的用途、尺寸、材质、制作方式与使用感受，再决定是否售卖。", "linkLabel": "回到首页预览" },
+  "categories": { "label": "CURATED OBJECTS", "title": "计划中的三个方向", "description": "以下为分类展示，不代表已有在售商品。", "items": [
+    { "symbol": "電", "title": "手作小电子", "description": "有趣、实用、适合放在桌边的小装置。" },
+    { "symbol": "文", "title": "文创小物", "description": "从纸品到收藏物，保留一点生活的趣味。" },
+    { "symbol": "暮", "title": "日常用品", "description": "精致耐用，愿意反复拿起的物件。" }
+  ] },
+  "notice": { "label": "BEFORE THE SHOP OPENS", "title": ["认真上架，", "也认真交付。"], "description": "商品确定后，详情页会写清价格、库存、交期、配送、售后与授权来源。使用第三方角色形象的商品，需先核实相应授权与销售条件。", "note": "目前没有开放购买，也不会显示虚构库存或价格。" }
+}

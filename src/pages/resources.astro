@@ -1,50 +1,40 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HubHero from '../components/HubHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import copy from '../content/resources.json';
+const initialRegion = copy.map.regions[0];
+const initialTrack = copy.timeline.tracks[0];
 ---
-<BaseLayout title="清晰日本｜木漏日" description="免费探索日语入门、日本文化、学校区域地图与日本进学时间线。">
+<BaseLayout title="清晰日本｜木漏日" description={copy.hero.description}>
   <main class="hub-page resources-page">
-    <section class="hub-hero resources-hero"><div class="container"><p class="hub-kicker">A CLEARER WAY INTO JAPAN / まず、知ることから</p><h1>清晰日本</h1><p>把零散的信息整理成可以动手探索的基础资源。免费阅读，慢慢开始。</p><nav class="page-index" aria-label="本页目录"><a href="#language">日语第一课</a><a href="#culture">文化第一课</a><a href="#map">学校大地图</a><a href="#timeline">进学时间线</a></nav></div></section>
-    <section class="section hub-section" id="language"><div class="container two-column"><div><span class="section-label">FIRST JAPANESE LESSON</span><h2>日语入门<br /><em>第一课</em></h2><p>从一句最常用的问候开始，不急着背完整本书。</p></div><div class="lesson-panel"><small>LESSON 01 / 问候</small><div class="japanese-word">こんにちは。</div><p><b>读作：</b>konnichiwa<br /><b>意思：</b>你好 / 日安</p><p>试着先听清节奏，再跟读。日语中的「は」在这句问候语里读作「wa」。</p><div class="lesson-next">接下来可以认识：五十音、长音、促音与简单自我介绍。</div></div></div></section>
-    <section class="section hub-section hub-alt" id="culture"><div class="container two-column"><div><span class="section-label">FIRST CULTURE LESSON</span><h2>日本文化<br /><em>第一课</em></h2><p>了解场景，比记住孤立的规则更有帮助。</p></div><div class="culture-grid"><article><span>01 / 入室</span><h3>先观察空间</h3><p>进入住宅或某些室内场所前，留意是否需要脱鞋。公共场所、学校和店铺的做法可能不同。</p></article><article><span>02 / 沟通</span><h3>礼貌也看关系</h3><p>同一句意思，对朋友与老师的表达方式可能不同。先学会辨认对象和场合。</p></article><article><span>03 / 生活</span><h3>不确定时主动确认</h3><p>面对手续、垃圾分类或公共设施规则，优先查看所在地与场所的具体说明。</p></article></div></div></section>
-    <section class="section hub-section" id="map"><div class="container"><div class="hub-section-head"><span>EXPLORE BY REGION</span><div><h2>日本学校大地图</h2><p>先按区域建立空间感。学校数据与筛选功能将逐步补充。</p></div></div><div class="map-explorer"><div class="map-graphic" aria-hidden="true"><span class="map-island island-hokkaido"></span><span class="map-island island-tohoku"></span><span class="map-island island-kanto"></span><span class="map-island island-chubu"></span><span class="map-island island-kansai"></span><span class="map-island island-chugoku"></span><span class="map-island island-kyushu"></span><span class="map-island island-okinawa"></span><small>JAPAN / REGIONS</small></div><div class="map-controls"><div class="region-buttons" role="group" aria-label="选择区域"><button type="button" class="is-active" data-region="kanto" aria-pressed="true">关东</button><button type="button" data-region="kansai" aria-pressed="false">关西</button><button type="button" data-region="chubu" aria-pressed="false">中部</button><button type="button" data-region="kyushu" aria-pressed="false">九州</button></div><div class="region-detail" aria-live="polite"><small id="region-en">KANTO</small><h3 id="region-title">关东地区</h3><p id="region-desc">以东京及周边地区为起点，探索学校、城市生活与通学方式。</p><span>正式版将提供经核实的学校资料与筛选条件。</span></div></div></div></div></section>
-    <section class="section hub-section hub-alt" id="timeline"><div class="container"><div class="hub-section-head"><span>PLAN YOUR PATH</span><div><h2>日本进学时间线</h2><p>先看相对步骤，再按目标学校当年的募集要项校准具体日期。</p></div></div><div class="timeline-switch" role="group" aria-label="选择进学路径"><button type="button" class="is-active" data-track="undergraduate" aria-pressed="true">EJU 学部升学</button><button type="button" data-track="graduate" aria-pressed="false">修士申请</button></div><ol class="interactive-timeline" id="timeline-steps" aria-live="polite"><li><span>开始准备</span><strong>确定方向与目标院校</strong><p>整理语言基础、专业兴趣与目标学校。</p></li><li><span>中段准备</span><strong>核对 EJU 与校内考要求</strong><p>按学校要求安排科目、报名与练习。</p></li><li><span>出愿阶段</span><strong>准备申请材料</strong><p>逐校核对出愿资格、材料与截止时间。</p></li><li><span>考试阶段</span><strong>参加考试与面试</strong><p>根据目标学校通知完成后续步骤。</p></li></ol><p class="hub-note">时间线为通识示意，不是某一年度的官方日程或录取保证。</p></div></section>
+    <HubHero hero={copy.hero} index={copy.index} variant="resources-hero" />
+    <section class="section hub-section" id="language"><div class="container two-column"><div><span class="section-label">{copy.language.label}</span><h2>{copy.language.title[0]}<br /><em>{copy.language.title[1]}</em></h2><p>{copy.language.intro}</p></div><div class="lesson-panel"><small>{copy.language.lessonLabel}</small><div class="japanese-word">{copy.language.phrase}</div><p><b>读作：</b>{copy.language.reading}<br /><b>意思：</b>{copy.language.meaning}</p><p>{copy.language.note}</p><div class="lesson-next">{copy.language.next}</div></div></div></section>
+    <section class="section hub-section hub-alt" id="culture"><div class="container two-column"><div><span class="section-label">{copy.culture.label}</span><h2>{copy.culture.title[0]}<br /><em>{copy.culture.title[1]}</em></h2><p>{copy.culture.intro}</p></div><div class="culture-grid">{copy.culture.cards.map((card) => <article><span>{card.label}</span><h3>{card.title}</h3><p>{card.description}</p></article>)}</div></div></section>
+    <section class="section hub-section" id="map"><div class="container"><SectionHead label={copy.map.label} title={copy.map.title} description={copy.map.description} /><div class="map-explorer"><div class="map-graphic" aria-hidden="true"><span class="map-island island-hokkaido"></span><span class="map-island island-tohoku"></span><span class="map-island island-kanto"></span><span class="map-island island-chubu"></span><span class="map-island island-kansai"></span><span class="map-island island-chugoku"></span><span class="map-island island-kyushu"></span><span class="map-island island-okinawa"></span><small>JAPAN / REGIONS</small></div><div class="map-controls"><div class="region-buttons" role="group" aria-label="选择区域">{copy.map.regions.map((region, index) => <button type="button" class:list={{ 'is-active': index === 0 }} data-region={region.id} aria-pressed={index === 0 ? 'true' : 'false'}>{region.label}</button>)}</div><div class="region-detail" aria-live="polite"><small id="region-en">{initialRegion.english}</small><h3 id="region-title">{initialRegion.title}</h3><p id="region-desc">{initialRegion.description}</p><span>{copy.map.hint}</span></div></div></div></div></section>
+    <section class="section hub-section hub-alt" id="timeline"><div class="container"><SectionHead label={copy.timeline.label} title={copy.timeline.title} description={copy.timeline.description} /><div class="timeline-switch" role="group" aria-label="选择进学路径">{copy.timeline.tracks.map((track, index) => <button type="button" class:list={{ 'is-active': index === 0 }} data-track={track.id} aria-pressed={index === 0 ? 'true' : 'false'}>{track.label}</button>)}</div><ol class="interactive-timeline" id="timeline-steps" aria-live="polite">{initialTrack.steps.map((step) => <li><span>{step.phase}</span><strong>{step.title}</strong><p>{step.description}</p></li>)}</ol><p class="hub-note">{copy.timeline.note}</p></div></section>
   </main>
   <script>
-    const regionData = {
-      kanto: ['KANTO', '关东地区', '以东京及周边地区为起点，探索学校、城市生活与通学方式。'],
-      kansai: ['KANSAI', '关西地区', '以大阪、京都及周边地区为起点，比较不同城市与学习环境。'],
-      chubu: ['CHUBU', '中部地区', '从中部各城市出发，了解学校位置与生活节奏的差异。'],
-      kyushu: ['KYUSHU', '九州地区', '从福冈等城市出发，认识九州的院校与生活环境。'],
-    } as const;
+    import copy from '../content/resources.json';
+    const regions = Object.fromEntries(copy.map.regions.map((region) => [region.id, region]));
     document.querySelectorAll<HTMLButtonElement>('[data-region]').forEach((button) => button.addEventListener('click', () => {
       document.querySelectorAll<HTMLButtonElement>('[data-region]').forEach((item) => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
-      const [en, title, desc] = regionData[button.dataset.region as keyof typeof regionData];
-      document.querySelector('#region-en')!.textContent = en;
-      document.querySelector('#region-title')!.textContent = title;
-      document.querySelector('#region-desc')!.textContent = desc;
+      const region = regions[button.dataset.region ?? ''];
+      if (!region) return;
+      document.querySelector('#region-en')!.textContent = region.english;
+      document.querySelector('#region-title')!.textContent = region.title;
+      document.querySelector('#region-desc')!.textContent = region.description;
     }));
-    const timelines = {
-      undergraduate: [
-        ['开始准备', '确定方向与目标院校', '整理语言基础、专业兴趣与目标学校。'],
-        ['中段准备', '核对 EJU 与校内考要求', '按学校要求安排科目、报名与练习。'],
-        ['出愿阶段', '准备申请材料', '逐校核对出愿资格、材料与截止时间。'],
-        ['考试阶段', '参加考试与面试', '根据目标学校通知完成后续步骤。'],
-      ],
-      graduate: [
-        ['开始准备', '明确研究方向', '阅读目标研究室的公开资料，梳理兴趣与背景。'],
-        ['中段准备', '确认申请条件', '逐校核对语言成绩、研究计划与联系要求。'],
-        ['出愿阶段', '完善研究计划与材料', '根据募集要项准备并提交申请。'],
-        ['考试阶段', '准备笔试与面试', '按专业要求复习，并练习说明自己的研究计划。'],
-      ],
-    } as const;
+    const tracks = Object.fromEntries(copy.timeline.tracks.map((track) => [track.id, track]));
     document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((button) => button.addEventListener('click', () => {
       document.querySelectorAll<HTMLButtonElement>('[data-track]').forEach((item) => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
-      const steps = timelines[button.dataset.track as keyof typeof timelines];
+      const track = tracks[button.dataset.track ?? ''];
+      if (!track) return;
       document.querySelectorAll<HTMLElement>('#timeline-steps li').forEach((item, index) => {
-        const [phase, title, desc] = steps[index];
-        item.querySelector('span')!.textContent = phase;
-        item.querySelector('strong')!.textContent = title;
-        item.querySelector('p')!.textContent = desc;
+        const step = track.steps[index];
+        item.querySelector('span')!.textContent = step.phase;
+        item.querySelector('strong')!.textContent = step.title;
+        item.querySelector('p')!.textContent = step.description;
       });
     }));
   </script>

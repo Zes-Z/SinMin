@@ -1,11 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HubHero from '../components/HubHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import InlineLink from '../components/InlineLink.astro';
+import copy from '../content/stories.json';
 ---
-<BaseLayout title="先辈有话说｜木漏日" description="先辈有话说：以真实授权的学员分享、教学成果和清晰口径的数据展示学习历程。">
+<BaseLayout title="先辈有话说｜木漏日" description={copy.hero.description}>
   <main class="hub-page">
-    <section class="hub-hero stories-hero"><div class="container"><p class="hub-kicker">STORIES & OUTCOMES / 先輩の声</p><h1>先辈有话说</h1><p>成绩是一刻，成长是一段路。这里将记录真实的学习经历与升学选择。</p><nav class="page-index" aria-label="本页目录"><a href="#voices">学员分享</a><a href="#results">成果与数据</a><a href="#method">展示原则</a></nav></div></section>
-    <section class="section hub-section" id="voices"><div class="container"><div class="hub-section-head"><span>VOICES</span><div><h2>每个人的故事，都有自己的起点。</h2><p>正式分享会包含背景、目标、准备过程与结果，并取得本人授权。</p></div></div><div class="story-outline-grid"><article><span>学习日语</span><h3>从第一课到能够表达自己</h3><p>记录起点、学习节奏、遇到的困难与方法变化。</p><small>学员故事结构示意 · 尚无真人评价</small></article><article><span>日本升学</span><h3>选择一所适合自己的学校</h3><p>记录院校选择、备考节点与真实的决策过程。</p><small>学员故事结构示意 · 尚无录取案例</small></article></div></div></section>
-    <section class="section hub-section hub-alt" id="results"><div class="container two-column"><div><span class="section-label">RESULTS, WITH CONTEXT</span><h2>数据有价值，<br /><em>口径更重要。</em></h2></div><div><p class="section-lead">进学数据会说明统计时间、样本范围、结果定义与信息来源。没有经过核实的数据，暂不展示数字。</p><div class="quiet-list"><div><b>进学成果</b><span>明确录取院校、年份及已获授权的展示范围。</span></div><div><b>学习进展</b><span>说明测量方式、起点与观察周期。</span></div><div><b>完整样本</b><span>避免只选极少数成功案例代表所有学生。</span></div></div></div></div></section>
-    <section class="section hub-section" id="method"><div class="container"><span class="section-label">OUR PROMISE</span><h2>分享真实经历，尊重每位先辈。</h2><p class="section-lead">故事发布前取得授权，必要时隐去姓名与敏感材料；个别结果不作为未来录取或考试结果的保证。</p><a class="inline-more" href="/services/">浏览学习与升学方向 <span aria-hidden="true">↗</span></a></div></section>
+    <HubHero hero={copy.hero} index={copy.index} variant="stories-hero" />
+    <section class="section hub-section" id="voices"><div class="container"><SectionHead label={copy.voices.label} title={copy.voices.title} description={copy.voices.description} /><div class="story-outline-grid">{copy.voices.cards.map((card) => <article><span>{card.category}</span><h3>{card.title}</h3><p>{card.description}</p><small>{card.note}</small></article>)}</div></div></section>
+    <section class="section hub-section hub-alt" id="results"><div class="container two-column"><div><span class="section-label">{copy.results.label}</span><h2>{copy.results.title[0]}<br /><em>{copy.results.title[1]}</em></h2></div><div><p class="section-lead">{copy.results.description}</p><div class="quiet-list">{copy.results.items.map((item) => <div><b>{item.title}</b><span>{item.description}</span></div>)}</div></div></div></section>
+    <section class="section hub-section" id="method"><div class="container"><span class="section-label">{copy.method.label}</span><h2>{copy.method.title}</h2><p class="section-lead">{copy.method.description}</p><InlineLink href="/services/" label={copy.method.linkLabel} /></div></section>
   </main>
 </BaseLayout>

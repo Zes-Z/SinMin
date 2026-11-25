@@ -27,7 +27,7 @@ const { title = '木漏日｜日语学习与日本升学', description = '木漏
       import 'lenis/dist/lenis.css';
 
       // A small amount of wheel inertia; touch keeps its native feel.
-      new Lenis({ autoRaf: true, lerp: 0.16, smoothWheel: true, syncTouch: false, respectReducedMotion: true, anchors: { offset: -80 } });
+      new Lenis({ autoRaf: true, lerp: 0.16, smoothWheel: true, syncTouch: false, respectReducedMotion: true, anchors: true });
 
       const menuBtn = document.querySelector<HTMLButtonElement>('.menu-btn');
       const menu = document.querySelector<HTMLElement>('.mobile-menu');

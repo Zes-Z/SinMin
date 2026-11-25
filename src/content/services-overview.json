@@ -1,0 +1,15 @@
+{
+  "hero": { "kicker": "OUR SERVICES / 学びと進学", "title": ["学习日语，", "然后走向更远的地方。"], "description": "从入门的一课，到升学路上的每个节点。先选择你当前最需要的帮助。" },
+  "groups": [
+    { "id": "language", "index": "01 / LANGUAGE", "title": "日语学习", "description": "从语言基础出发，也为具体考试目标做好准备。", "cards": [
+      { "serviceId": "jlpt", "label": "JLPT N5–N1", "title": "系统日语课程", "description": "适合从零起步或希望提升日语能力、准备能力考试的学习者。", "linkLabel": "查看课程方向" },
+      { "serviceId": "gaokao", "label": "GAOKAO JAPANESE", "title": "高考日语", "description": "围绕学情与考试时间，建立有反馈的学习安排。", "linkLabel": "查看课程方向" }
+    ] },
+    { "id": "study", "index": "02 / STUDY IN JAPAN", "title": "日本升学", "description": "学部与修士是两条不同路径，准备重点也不同。", "cards": [
+      { "serviceId": "eju", "label": "UNDERGRADUATE", "title": "EJU 学部升学", "description": "从院校方向、考试科目到校内考与出愿节点。", "linkLabel": "查看升学路径" },
+      { "serviceId": "graduate", "label": "GRADUATE", "title": "修士申请", "description": "梳理研究方向、研究计划书、出愿与笔面试。", "linkLabel": "查看申请路径" }
+    ] },
+    { "id": "visa", "index": "03 / RESIDENCE", "title": "签证与在留咨询", "description": "把办理条件、资料和服务边界说清楚。", "linkLabel": "查看签证与在留咨询方向", "note": "实际承办范围、资质和收费方式将在正式上线前核实并公开。" }
+  ],
+  "detail": { "backLabel": "返回服务方向", "ctaLabel": "了解咨询方式", "fitLabel": "适合谁", "fitEnglish": "FOR YOU", "fitTitle": ["从你的起点，", "找到合适的路径。"], "audienceLabel": "适合人群", "offerLabel": "服务内容", "offerEnglish": "WHAT IS INCLUDED", "offerTitle": "我们会一起关注这些事。", "offerNote": "具体安排将在了解你的情况后确定，并说明对应的服务范围。", "nextLabel": "下一步", "nextEnglish": "NEXT STEP", "nextTitle": "先聊聊你的目标。", "nextDescription": "这是一版官网概念稿。实际课程安排、费用、办理资质与联系方式将在品牌信息确认后补充。", "nextLinkLabel": "查看咨询入口" }
+}

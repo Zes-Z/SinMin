@@ -1,0 +1,11 @@
+---
+const { hero, index = [], variant = '' } = Astro.props;
+---
+<section class:list={['hub-hero', variant]}>
+  <div class="container">
+    <p class="hub-kicker">{hero.kicker}</p>
+    <h1>{Array.isArray(hero.title) ? <>{hero.title[0]}<br /><em>{hero.title[1]}</em></> : hero.title}</h1>
+    <p>{hero.description}</p>
+    {index.length > 0 && <nav class="page-index" aria-label="本页目录">{index.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}</nav>}
+  </div>
+</section>

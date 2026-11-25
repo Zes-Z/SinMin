@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { services, detail } from '../../lib/site.js';
+import data from '../../content/services.json';
+import ServiceDetail from '../../components/ServiceDetail.astro';
 
 export function getStaticPaths() {
-  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
+  return data.items.map((service) => ({ params: { id: service.id }, props: { service } }));
 }
 
 const { service } = Astro.props;
 ---
 <BaseLayout title={`${service.name}｜木漏日`} description={service.sub}>
-  <Fragment set:html={detail(service)} />
+  <ServiceDetail service={service} />
 </BaseLayout>

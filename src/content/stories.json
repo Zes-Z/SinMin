@@ -1,0 +1,14 @@
+{
+  "hero": { "kicker": "STORIES & OUTCOMES / 先輩の声", "title": "先辈有话说", "description": "成绩是一刻，成长是一段路。这里将记录真实的学习经历与升学选择。" },
+  "index": [ { "id": "voices", "label": "学员分享" }, { "id": "results", "label": "成果与数据" }, { "id": "method", "label": "展示原则" } ],
+  "voices": { "label": "VOICES", "title": "每个人的故事，都有自己的起点。", "description": "正式分享会包含背景、目标、准备过程与结果，并取得本人授权。", "cards": [
+    { "category": "学习日语", "title": "从第一课到能够表达自己", "description": "记录起点、学习节奏、遇到的困难与方法变化。", "note": "学员故事结构示意 · 尚无真人评价" },
+    { "category": "日本升学", "title": "选择一所适合自己的学校", "description": "记录院校选择、备考节点与真实的决策过程。", "note": "学员故事结构示意 · 尚无录取案例" }
+  ] },
+  "results": { "label": "RESULTS, WITH CONTEXT", "title": ["数据有价值，", "口径更重要。"], "description": "进学数据会说明统计时间、样本范围、结果定义与信息来源。没有经过核实的数据，暂不展示数字。", "items": [
+    { "title": "进学成果", "description": "明确录取院校、年份及已获授权的展示范围。" },
+    { "title": "学习进展", "description": "说明测量方式、起点与观察周期。" },
+    { "title": "完整样本", "description": "避免只选极少数成功案例代表所有学生。" }
+  ] },
+  "method": { "label": "OUR PROMISE", "title": "分享真实经历，尊重每位先辈。", "description": "故事发布前取得授权，必要时隐去姓名与敏感材料；个别结果不作为未来录取或考试结果的保证。", "linkLabel": "浏览学习与升学方向" }
+}

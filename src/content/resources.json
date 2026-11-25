@@ -1,0 +1,30 @@
+{
+  "hero": { "kicker": "A CLEARER WAY INTO JAPAN / まず、知ることから", "title": "清晰日本", "description": "把零散的信息整理成可以动手探索的基础资源。免费阅读，慢慢开始。" },
+  "index": [ { "id": "language", "label": "日语第一课" }, { "id": "culture", "label": "文化第一课" }, { "id": "map", "label": "学校大地图" }, { "id": "timeline", "label": "进学时间线" } ],
+  "language": { "label": "FIRST JAPANESE LESSON", "title": ["日语入门", "第一课"], "intro": "从一句最常用的问候开始，不急着背完整本书。", "lessonLabel": "LESSON 01 / 问候", "phrase": "こんにちは。", "reading": "konnichiwa", "meaning": "你好 / 日安", "note": "试着先听清节奏，再跟读。日语中的「は」在这句问候语里读作「wa」。", "next": "接下来可以认识：五十音、长音、促音与简单自我介绍。" },
+  "culture": { "label": "FIRST CULTURE LESSON", "title": ["日本文化", "第一课"], "intro": "了解场景，比记住孤立的规则更有帮助。", "cards": [
+    { "label": "01 / 入室", "title": "先观察空间", "description": "进入住宅或某些室内场所前，留意是否需要脱鞋。公共场所、学校和店铺的做法可能不同。" },
+    { "label": "02 / 沟通", "title": "礼貌也看关系", "description": "同一句意思，对朋友与老师的表达方式可能不同。先学会辨认对象和场合。" },
+    { "label": "03 / 生活", "title": "不确定时主动确认", "description": "面对手续、垃圾分类或公共设施规则，优先查看所在地与场所的具体说明。" }
+  ] },
+  "map": { "label": "EXPLORE BY REGION", "title": "日本学校大地图", "description": "先按区域建立空间感。学校数据与筛选功能将逐步补充。", "hint": "正式版将提供经核实的学校资料与筛选条件。", "regions": [
+    { "id": "kanto", "label": "关东", "english": "KANTO", "title": "关东地区", "description": "以东京及周边地区为起点，探索学校、城市生活与通学方式。" },
+    { "id": "kansai", "label": "关西", "english": "KANSAI", "title": "关西地区", "description": "以大阪、京都及周边地区为起点，比较不同城市与学习环境。" },
+    { "id": "chubu", "label": "中部", "english": "CHUBU", "title": "中部地区", "description": "从中部各城市出发，了解学校位置与生活节奏的差异。" },
+    { "id": "kyushu", "label": "九州", "english": "KYUSHU", "title": "九州地区", "description": "从福冈等城市出发，认识九州的院校与生活环境。" }
+  ] },
+  "timeline": { "label": "PLAN YOUR PATH", "title": "日本进学时间线", "description": "先看相对步骤，再按目标学校当年的募集要项校准具体日期。", "note": "时间线为通识示意，不是某一年度的官方日程或录取保证。", "tracks": [
+    { "id": "undergraduate", "label": "EJU 学部升学", "steps": [
+      { "phase": "开始准备", "title": "确定方向与目标院校", "description": "整理语言基础、专业兴趣与目标学校。" },
+      { "phase": "中段准备", "title": "核对 EJU 与校内考要求", "description": "按学校要求安排科目、报名与练习。" },
+      { "phase": "出愿阶段", "title": "准备申请材料", "description": "逐校核对出愿资格、材料与截止时间。" },
+      { "phase": "考试阶段", "title": "参加考试与面试", "description": "根据目标学校通知完成后续步骤。" }
+    ] },
+    { "id": "graduate", "label": "修士申请", "steps": [
+      { "phase": "开始准备", "title": "明确研究方向", "description": "阅读目标研究室的公开资料，梳理兴趣与背景。" },
+      { "phase": "中段准备", "title": "确认申请条件", "description": "逐校核对语言成绩、研究计划与联系要求。" },
+      { "phase": "出愿阶段", "title": "完善研究计划与材料", "description": "根据募集要项准备并提交申请。" },
+      { "phase": "考试阶段", "title": "准备笔试与面试", "description": "按专业要求复习，并练习说明自己的研究计划。" }
+    ] }
+  ] }
+}
