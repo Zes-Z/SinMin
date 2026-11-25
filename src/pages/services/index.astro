@@ -3,12 +3,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import HubHero from '../../components/HubHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import copy from '../../content/services-overview.json';
+import { sitePath } from '../../lib/paths';
 ---
 <BaseLayout title="日语 / 升学｜木漏日" description={copy.hero.description}>
   <main class="hub-page">
     <HubHero hero={copy.hero} index={copy.groups.map(({ id, title }) => ({ id, label: title }))} />
     {copy.groups.map((group, index) => <section class:list={['section', 'hub-section', index % 2 === 1 && 'hub-alt']} id={group.id}><div class="container"><SectionHead label={group.index} title={group.title} description={group.description} />
-      {group.cards ? <div class="hub-card-grid">{group.cards.map((card) => <a class="hub-card" href={`/services/${card.serviceId}/`}><small>{card.label}</small><h3>{card.title}</h3><p>{card.description}</p><span>{card.linkLabel} ↗</span></a>)}</div> : <><a class="hub-wide-link" href="/services/visa/"><span>{group.linkLabel}</span><b>↗</b></a><p class="hub-note">{group.note}</p></>}
+      {group.cards ? <div class="hub-card-grid">{group.cards.map((card) => <a class="hub-card" href={sitePath(`/services/${card.serviceId}/`)}><small>{card.label}</small><h3>{card.title}</h3><p>{card.description}</p><span>{card.linkLabel} ↗</span></a>)}</div> : <><a class="hub-wide-link" href={sitePath('/services/visa/')}><span>{group.linkLabel}</span><b>↗</b></a><p class="hub-note">{group.note}</p></>}
     </div></section>)}
   </main>
 </BaseLayout>

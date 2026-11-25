@@ -1,17 +1,18 @@
 ---
 import { siteConfig as site } from '../Siteconfig';
+import { sitePath } from '../lib/paths';
 import serviceData from '../content/services.json';
 ---
 <footer class="footer">
   <div class="container footer-grid">
     <div>
-      <a class="brand brand-light" href="/"><span class="brand-mark">{site.brand.mark}</span><span class="brand-text"><strong>{site.brand.name}</strong><small>{site.brand.roman}</small></span></a>
+      <a class="brand brand-light" href={sitePath('/')}><span class="brand-mark">{site.brand.mark}</span><span class="brand-text"><strong>{site.brand.name}</strong><small>{site.brand.roman}</small></span></a>
       <p>{site.tagline[0]}<br />{site.tagline[1]}</p>
       <span class="concept">{site.conceptNote}</span>
     </div>
-    <div><b>栏目</b><a href="/services/">日语 / 升学</a><a href="/teachers/">教学名师</a><a href="/stories/">先辈有话说</a><a href="/resources/">清晰日本</a><a href="/shop/">喜物</a></div>
-    <div><b>服务</b>{serviceData.items.map((service) => <a href={`/services/${service.id}/`}>{service.name}</a>)}</div>
-    <div><b>联系</b><a href="/contact/">查看咨询方式</a><p class="footer-small">{site.footerNotice}</p></div>
+    <div><b>栏目</b><a href={sitePath('/services/')}>日语 / 升学</a><a href={sitePath('/teachers/')}>教学名师</a><a href={sitePath('/stories/')}>先辈有话说</a><a href={sitePath('/resources/')}>清晰日本</a><a href={sitePath('/shop/')}>喜物</a></div>
+    <div><b>服务</b>{serviceData.items.map((service) => <a href={sitePath(`/services/${service.id}/`)}>{service.name}</a>)}</div>
+    <div><b>联系</b><a href={sitePath('/contact/')}>查看咨询方式</a><p class="footer-small">{site.footerNotice}</p></div>
   </div>
   <div class="container footer-bottom"><span>© 2026 KOMOREBI · CONCEPT SITE</span><span>用心学习，也用心生活。</span></div>
 </footer>

@@ -1,13 +1,14 @@
 ---
 import overview from '../content/services-overview.json';
 import Eyebrow from './Eyebrow.astro';
+import { sitePath } from '../lib/paths';
 const { service } = Astro.props;
 const copy = overview.detail;
 const symbol = { jlpt: 'あ', gaokao: '文', eju: '進', graduate: '研', visa: '在' }[service.id];
 ---
 <main class="detail">
-  <section class="detail-hero"><div class="container"><a class="back" href="/services/">← {copy.backLabel}</a><Eyebrow label={service.tag} english={service.en} /><div class="detail-hero-grid"><div><h1>{service.name}</h1><p class="detail-sub">{service.sub}</p><a class="button button-dark" href="/contact/">{copy.ctaLabel} <i aria-hidden="true">↗</i></a></div><div class="detail-symbol"><span>{symbol}</span><small>{service.num} / KOMOREBI SERVICES</small></div></div></div></section>
+  <section class="detail-hero"><div class="container"><a class="back" href={sitePath('/services/')}>← {copy.backLabel}</a><Eyebrow label={service.tag} english={service.en} /><div class="detail-hero-grid"><div><h1>{service.name}</h1><p class="detail-sub">{service.sub}</p><a class="button button-dark" href={sitePath('/contact/')}>{copy.ctaLabel} <i aria-hidden="true">↗</i></a></div><div class="detail-symbol"><span>{symbol}</span><small>{service.num} / KOMOREBI SERVICES</small></div></div></div></section>
   <section class="section detail-content"><div class="container detail-grid"><div><Eyebrow label={copy.fitLabel} english={copy.fitEnglish} /><h2>{copy.fitTitle[0]}<br /><em>{copy.fitTitle[1]}</em></h2></div><div><p class="detail-lead">{service.desc}</p><div class="audience"><span>{copy.audienceLabel}</span><strong>{service.aud}</strong></div></div></div></section>
   <section class="section detail-offer"><div class="container"><Eyebrow label={copy.offerLabel} english={copy.offerEnglish} /><h2>{copy.offerTitle}</h2><div class="offer-grid">{service.points.map((point, index) => <div><span>{String(index + 1).padStart(2, '0')}</span><h3>{point}</h3><p>{copy.offerNote}</p></div>)}</div></div></section>
-  <section class="section detail-next"><div class="container detail-next-grid"><div><Eyebrow label={copy.nextLabel} english={copy.nextEnglish} /><h2>{copy.nextTitle}</h2><p>{copy.nextDescription}</p></div><a class="button button-dark" href="/contact/">{copy.nextLinkLabel} <i aria-hidden="true">↗</i></a></div></section>
+  <section class="section detail-next"><div class="container detail-next-grid"><div><Eyebrow label={copy.nextLabel} english={copy.nextEnglish} /><h2>{copy.nextTitle}</h2><p>{copy.nextDescription}</p></div><a class="button button-dark" href={sitePath('/contact/')}>{copy.nextLinkLabel} <i aria-hidden="true">↗</i></a></div></section>
 </main>

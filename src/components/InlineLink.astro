@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../lib/paths';
 const { href, label } = Astro.props;
 ---
-<a class="inline-more" href={href}>{label} <span aria-hidden="true">↗</span></a>
+<a class="inline-more" href={href.startsWith('/') ? sitePath(href) : href}>{label} <span aria-hidden="true">↗</span></a>

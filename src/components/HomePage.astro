@@ -4,12 +4,13 @@ import serviceData from '../content/services.json';
 import Eyebrow from './Eyebrow.astro';
 import InlineLink from './InlineLink.astro';
 import WechatAvatarGroup from './WechatAvatarGroup';
+import { sitePath } from '../lib/paths';
 const serviceById = Object.fromEntries(serviceData.items.map((service) => [service.id, service]));
 const { hero, intro, directions, approach, journey, previews, contactCta } = home;
 ---
 <main>
   <section class="hero">
-    <div class="hero-photo" role="img" aria-label="晨光洒落在日本学习空间的书桌上"></div><div class="hero-shade"></div>
+    <div class="hero-photo" style={`--hero-image: url(${sitePath('/assets/study-hero.jpg')})`} role="img" aria-label="晨光洒落在日本学习空间的书桌上"></div><div class="hero-shade"></div>
     <div class="container hero-inner">
       <div class="hero-kicker"><span class="hero-dot"></span>{hero.kicker}</div>
       <h1>{hero.title[0]}<br />{hero.title[1]}<span>{hero.title[2]}</span></h1>
@@ -23,11 +24,11 @@ const { hero, intro, directions, approach, journey, previews, contactCta } = hom
 
   <section class="section directions" id="directions"><div class="container">
     <div class="section-heading"><Eyebrow label={directions.eyebrow} english={directions.english} /><div class="heading-row"><h2>{directions.title[0]}<br /><em>{directions.title[1]}</em></h2><p>{directions.description}<br /><InlineLink href="/services/" label={directions.linkLabel} /></p></div></div>
-    <div class="direction-grid">{directions.cards.map((card) => <a class:list={['direction-card', card.className]} href={`/services/${card.serviceId}/`}><div class="card-top"><span>{serviceById[card.serviceId].num} / {serviceById[card.serviceId].en}</span><span class="card-icon">{card.symbol}</span></div><div><small>{card.category}</small><h3>{card.title[0]}<br />{card.title[1]}</h3><p>{card.detail}</p><span class="card-more">{card.linkLabel} <b>↗</b></span></div></a>)}</div>
-    <a class="visa-strip" href="/services/visa/"><span class="visa-symbol">在</span><span><small>{directions.visa.english}</small><strong>{directions.visa.title}</strong><span>{directions.visa.description}</span></span><b>{directions.visa.linkLabel} ↗</b></a>
+    <div class="direction-grid">{directions.cards.map((card) => <a class:list={['direction-card', card.className]} href={sitePath(`/services/${card.serviceId}/`)}><div class="card-top"><span>{serviceById[card.serviceId].num} / {serviceById[card.serviceId].en}</span><span class="card-icon">{card.symbol}</span></div><div><small>{card.category}</small><h3>{card.title[0]}<br />{card.title[1]}</h3><p>{card.detail}</p><span class="card-more">{card.linkLabel} <b>↗</b></span></div></a>)}</div>
+    <a class="visa-strip" href={sitePath('/services/visa/')}><span class="visa-symbol">在</span><span><small>{directions.visa.english}</small><strong>{directions.visa.title}</strong><span>{directions.visa.description}</span></span><b>{directions.visa.linkLabel} ↗</b></a>
   </div></section>
 
-  <section class="section approach" id="approach"><div class="container approach-grid"><div class="approach-visual"><img src="/assets/study-hero.jpg" alt={approach.imageAlt} loading="lazy" /><span>THE WAY WE WORK</span></div><div class="approach-copy"><Eyebrow label={approach.eyebrow} english={approach.english} /><h2>{approach.title[0]}<br /><em>{approach.title[1]}</em></h2><p class="lead">{approach.description}</p><div class="principles">{approach.principles.map((item, index) => <div><b>{String(index + 1).padStart(2, '0')}</b><span><strong>{item.title}</strong><small>{item.description}</small></span></div>)}</div></div></div></section>
+  <section class="section approach" id="approach"><div class="container approach-grid"><div class="approach-visual"><img src={sitePath('/assets/study-hero.jpg')} alt={approach.imageAlt} loading="lazy" /><span>THE WAY WE WORK</span></div><div class="approach-copy"><Eyebrow label={approach.eyebrow} english={approach.english} /><h2>{approach.title[0]}<br /><em>{approach.title[1]}</em></h2><p class="lead">{approach.description}</p><div class="principles">{approach.principles.map((item, index) => <div><b>{String(index + 1).padStart(2, '0')}</b><span><strong>{item.title}</strong><small>{item.description}</small></span></div>)}</div></div></div></section>
 
   <section class="section journey"><div class="container"><div class="journey-head"><Eyebrow label={journey.eyebrow} english={journey.english} /><h2>{journey.title[0]}<em>{journey.title[1]}</em></h2><p>{journey.description}</p></div><div class="steps">{journey.steps.map((step, index) => <div><span>STEP {String(index + 1).padStart(2, '0')}</span><strong>{step.title}</strong><p>{step.description}</p></div>)}</div></div></section>
 
@@ -35,9 +36,9 @@ const { hero, intro, directions, approach, journey, previews, contactCta } = hom
 
   <section class="section stories-preview" id="stories-preview"><div class="container preview-split"><div class="story-visual"><span>先輩の声</span><small>THE VOICES OF THOSE WHO WENT BEFORE</small></div><div><Eyebrow label={previews.stories.eyebrow} english={previews.stories.english} /><h2>{previews.stories.title[0]}<br /><em>{previews.stories.title[1]}</em></h2><p>{previews.stories.description}</p><InlineLink href="/stories/" label={previews.stories.linkLabel} /></div></div></section>
 
-  <section class="section resources-preview" id="resources-preview"><div class="container"><div class="preview-heading"><div><Eyebrow label={previews.resources.eyebrow} english={previews.resources.english} /><h2>{previews.resources.title[0]}<br /><em>{previews.resources.title[1]}</em></h2></div><p>{previews.resources.description}</p></div><div class="resource-preview-grid">{previews.resources.cards.map((card) => <a href={`/resources/#${card.anchor}`}><span>{card.symbol}</span><strong>{card.title}</strong><small>{card.description}</small></a>)}</div><InlineLink href="/resources/" label={previews.resources.linkLabel} /></div></section>
+  <section class="section resources-preview" id="resources-preview"><div class="container"><div class="preview-heading"><div><Eyebrow label={previews.resources.eyebrow} english={previews.resources.english} /><h2>{previews.resources.title[0]}<br /><em>{previews.resources.title[1]}</em></h2></div><p>{previews.resources.description}</p></div><div class="resource-preview-grid">{previews.resources.cards.map((card) => <a href={sitePath(`/resources/#${card.anchor}`)}><span>{card.symbol}</span><strong>{card.title}</strong><small>{card.description}</small></a>)}</div><InlineLink href="/resources/" label={previews.resources.linkLabel} /></div></section>
 
   <section class="objects" id="shop-preview"><div class="container objects-grid"><div><Eyebrow label={previews.shop.eyebrow} english={previews.shop.english} /><h2>{previews.shop.title[0]}<br /><em>{previews.shop.title[1]}</em></h2><p>{previews.shop.description}</p><InlineLink href="/shop/" label={previews.shop.linkLabel} /></div><div class="object-scene"><div class="object-sun"></div><div class="object-device"><span></span><b>komorebi</b><i></i></div><div class="object-paper"></div><small>AN IDEA FOR THE FUTURE</small></div></div></section>
 
-  <section class="contact-cta"><div class="container contact-cta-inner"><div><Eyebrow label={contactCta.eyebrow} english={contactCta.english} /><h2>{contactCta.title[0]}<br />{contactCta.title[1]}</h2><p>{contactCta.description}</p></div><a class="button button-cream" href="/contact/">{contactCta.linkLabel} <i aria-hidden="true">↗</i></a></div></section>
+  <section class="contact-cta"><div class="container contact-cta-inner"><div><Eyebrow label={contactCta.eyebrow} english={contactCta.english} /><h2>{contactCta.title[0]}<br />{contactCta.title[1]}</h2><p>{contactCta.description}</p></div><a class="button button-cream" href={sitePath('/contact/')}>{contactCta.linkLabel} <i aria-hidden="true">↗</i></a></div></section>
 </main>

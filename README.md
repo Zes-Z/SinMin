@@ -1,6 +1,6 @@
-# Coppo 官网原型
+# Sinmin 官网原型
 
-这是以 Coppo 仓库根目录为项目根目录的 Astro 静态站。当前“木漏日”是概念品牌；正式上线前须用真实的主体、师资、服务、案例和商品信息替换示例内容。
+这是以 Sinmin 仓库根目录为项目根目录的 Astro 静态站。当前“木漏日”是概念品牌；正式上线前须用真实的主体、师资、服务、案例和商品信息替换示例内容。
 
 ## 本地运行
 
@@ -9,7 +9,7 @@ pnpm install
 pnpm dev
 ```
 
-默认在 `http://localhost:4321/` 查看。检查静态构建：
+默认在 `http://localhost:4321/sinmin/` 查看。检查静态构建：
 
 ```bash
 pnpm build
@@ -40,4 +40,4 @@ pnpm build
 
 Lenis 只为滚轮增加轻微惯性（`lerp: 0.16`），触屏保持原生滚动，并遵守系统的“减少动态效果”设置。锚点位置只由 `src/styles/global.css` 中的 `scroll-margin-top` 控制；不要再叠加 Lenis 的 `anchors.offset`，否则会把跳转位置推低。
 
-本仓库只保留本地开发与静态构建配置，不包含在线预览部署配置。
+GitHub Pages 项目站点使用 `/sinmin/` 作为基础路径；`astro.config.mjs` 中的 `base` 与 `src/lib/paths.ts` 会为生成资源和手写站内链接加上此前缀。
