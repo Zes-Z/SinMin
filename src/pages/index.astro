@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { home } from '../lib/site.js';
+---
+<BaseLayout>
+  <Fragment set:html={home()} />
+</BaseLayout>

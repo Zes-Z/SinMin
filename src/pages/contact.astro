@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contact } from '../lib/site.js';
+---
+<BaseLayout title="联系｜木漏日" description="联系木漏日，了解日语学习、日本留学与在留咨询的服务方向。">
+  <Fragment set:html={contact()} />
+</BaseLayout>
