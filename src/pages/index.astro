@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { home } from '../lib/site.js';
+import { homeV2 } from '../lib/home-v2.js';
 ---
 <BaseLayout>
-  <Fragment set:html={home()} />
+  <Fragment set:html={homeV2()} />
 </BaseLayout>
