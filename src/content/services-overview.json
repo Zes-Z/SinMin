@@ -1,5 +1,5 @@
 {
-  "hero": { "kicker": "OUR SERVICES / 学びと進学", "title": ["学习日语，", "然后走向更远的地方。"], "description": "从入门的一课，到升学路上的每个节点。先选择你当前最需要的帮助。" },
+  "hero": { "kicker": "OUR SERVICES / 学びと進学", "title": ["学习日语，", "走向更远的地方。"], "description": "从入门的一课，到升学路上的每个节点。先选择你当前最需要的帮助。" },
   "groups": [
     { "id": "language", "index": "01 / LANGUAGE", "title": "日语学习", "description": "从语言基础出发，也为具体考试目标做好准备。", "cards": [
       { "serviceId": "jlpt", "label": "JLPT N5–N1", "title": "系统日语课程", "description": "适合从零起步或希望提升日语能力、准备能力考试的学习者。", "linkLabel": "查看课程方向" },
