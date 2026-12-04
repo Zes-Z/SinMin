@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://zes-z.github.io',
-  base: '/sinmin',
+  base: '/SinMin',
   output: 'static',
   trailingSlash: 'always',
   integrations: [react()],
