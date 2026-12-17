@@ -1,15 +1,15 @@
 ---
-import home from '../content/home.json';
+import { siteConfig } from '../../SiteConfig';
 import serviceData from '../content/services.json';
 import Eyebrow from './Eyebrow.astro';
 import InlineLink from './InlineLink.astro';
 import WechatAvatarGroup from './WechatAvatarGroup';
 import { sitePath } from '../lib/paths';
 const serviceById = Object.fromEntries(serviceData.items.map((service) => [service.id, service]));
-const { hero, intro, directions, approach, journey, previews, contactCta } = home;
+const { hero, intro, directions, approach, journey, previews, contactCta } = siteConfig.home;
 ---
 <main>
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-photo" style={`--hero-image: url(${sitePath('/assets/study-hero.jpg')})`} role="img" aria-label="晨光洒落在日本学习空间的书桌上"></div><div class="hero-shade"></div>
     <div class="container hero-inner">
       <div class="hero-kicker"><span class="hero-dot"></span>{hero.kicker}</div>

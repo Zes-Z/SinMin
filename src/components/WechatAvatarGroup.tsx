@@ -4,7 +4,7 @@ import {
   AvatarGroupTooltip,
   AvatarGroupTooltipArrow,
 } from '@animate-ui/react/primitives/avatar-group';
-import { siteConfig } from '../Siteconfig';
+import { siteConfig } from '../../SiteConfig';
 
 const { wechat } = siteConfig;
 

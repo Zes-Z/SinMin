@@ -1,5 +1,5 @@
 ---
-import { siteConfig as site } from '../Siteconfig';
+import { siteConfig as site } from '../../SiteConfig';
 import { sitePath } from '../lib/paths';
 const home = sitePath('/');
 const onHome = Astro.url.pathname === home || Astro.url.pathname === home.slice(0, -1);
@@ -7,15 +7,15 @@ const nav = site.navigation.map(({ label, target }) => ({ label, target, href: t
 ---
 <header class="header">
   <div class="nav-wrap">
-    <a class="brand" href={home} aria-label={`${site.brand.name}首页`}><span class="brand-mark">{site.brand.mark}</span><span class="brand-text"><strong>{site.brand.name}</strong><small>{site.brand.roman}</small></span></a>
+    <a class="brand" href={onHome ? '#hero' : home} aria-label={`${site.brand.name}首页`}><span class="brand-mark">{site.brand.mark}</span><span class="brand-text"><strong>{site.brand.name}</strong><small>{site.brand.roman}</small></span></a>
     <nav class="desktop-nav" aria-label="主导航">
-      {nav.map(({ href, label, target }) => <a href={onHome && target ? `#${target}` : href} aria-current={onHome && !target ? 'page' : undefined}>{label}</a>)}
+      {nav.map(({ href, label, target }) => <a href={onHome ? `#${target || 'hero'}` : href} aria-current={onHome && !target ? 'page' : undefined}>{label}</a>)}
     </nav>
     <a class="nav-cta" href={sitePath('/contact/')}>{site.contactLabel} <span aria-hidden="true">↗</span></a>
     <button class="menu-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden>
-    {nav.map(({ href, label, target }) => <a href={onHome && target ? `#${target}` : href} aria-current={onHome && !target ? 'page' : undefined}>{label}</a>)}
+    {nav.map(({ href, label, target }) => <a href={onHome ? `#${target || 'hero'}` : href} aria-current={onHome && !target ? 'page' : undefined}>{label}</a>)}
     <a href={sitePath('/services/visa/')}>签证与在留咨询</a>
     <a href={sitePath('/contact/')}>{site.contactLabel}</a>
   </nav>
